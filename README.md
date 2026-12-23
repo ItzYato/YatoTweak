@@ -2,8 +2,6 @@
 
 A free app that makes Windows 11 lighter, quieter and faster for gaming and everyday use, in a few clicks and with nothing to install.
 
-Built on the open-source [Win11Debloat](https://github.com/Raphire/Win11Debloat) project by Raphire, with additions by Yato.
-
 **[Download the latest version](https://github.com/ItzYato/YatoTweak/releases/latest)** · **[Documentation](https://github.com/ItzYato/YatoTweak/wiki)**
 
 <p align="center"><img src="Assets/Screenshots/home-en.png" width="820" alt="YatoTweak home page"></p>
@@ -65,8 +63,6 @@ MIT License. The original project is by Raphire; the changes are by Yato. See `L
 ## بالعربية
 
 برنامج مجاني يخفّف ويندوز 11 ويجعله أهدأ وأسرع للألعاب والاستخدام اليومي، بضغطات قليلة وبلا تثبيت.
-
-مبني على مشروع [Win11Debloat](https://github.com/Raphire/Win11Debloat) المفتوح المصدر من Raphire، مع إضافات من Yato.
 
 **[تحميل آخر إصدار](https://github.com/ItzYato/YatoTweak/releases/latest)** · **[الشرح](https://github.com/ItzYato/YatoTweak/wiki)**
 
