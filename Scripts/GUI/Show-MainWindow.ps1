@@ -129,7 +129,7 @@ function Invoke-MainWindowSession {
         $menuBtn.ContextMenu.IsOpen = $true
     })
 
-    $menuDocumentation.Add_Click({ Start-Process "https://github.com/Raphire/Win11Debloat/wiki" })
+    $menuDocumentation.Add_Click({ Start-Process "https://github.com/$script:UpdateRepo/wiki" })
     # Hidden until the app has its own repo; the upstream tracker is not for YatoTweak bugs.
     if ($script:UpdateRepo -match '^[A-Za-z0-9-]+/[A-Za-z0-9._-]+$') { $menuReportBug.Visibility = 'Visible' }
     $menuReportBug.Add_Click({ Start-Process "https://github.com/$script:UpdateRepo/issues" })

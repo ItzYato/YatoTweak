@@ -266,7 +266,7 @@
   "TweaksOptionApply": "تطبيق",
   "TweaksOptionDisable": "إيقاف",
   "TweaksOptionEnable": "تشغيل",
-  "TweaksAlreadyAppliedTooltip": "هذا التعديل مطبّق ولا يمكن التراجع عنه تلقائياً. زر صفحة شرح Win11Debloat لمعرفة طريقة التراجع عنه يدوياً.",
+  "TweaksAlreadyAppliedTooltip": "هذا التعديل مطبّق ولا يمكن التراجع عنه تلقائياً. صفحة «التراجع عن التغييرات» في شرح YatoTweak (من القائمة ثم «الشرح») تبيّن طريقة التراجع عنه يدوياً.",
   "DeployChangeRemoveApps_one": "حذف تطبيق واحد ({0})",
   "DeployChangeRemoveApps_other": "حذف التطبيقات: {0}",
   "DeployNoChangesSelectedMessage": "لم تختر أي تغييرات.",

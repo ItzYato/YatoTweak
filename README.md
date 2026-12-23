@@ -1,12 +1,74 @@
+# YatoTweak
+
+A free app that makes Windows 11 lighter, quieter and faster for gaming and everyday use, in a few clicks and with nothing to install.
+
+Built on the open-source [Win11Debloat](https://github.com/Raphire/Win11Debloat) project by Raphire, with additions by Yato.
+
+**[Download the latest version](https://github.com/ItzYato/YatoTweak/releases/latest)** · **[Documentation](https://github.com/ItzYato/YatoTweak/wiki)**
+
+<p align="center"><img src="Assets/Screenshots/home-en.png" width="820" alt="YatoTweak home page"></p>
+
+## What it does
+
+- Removes pre-installed apps you do not need.
+- Turns off telemetry, tracking, ads and suggestions in Windows.
+- Turns off Copilot, Recall and other AI features if you want.
+- Tidies up the taskbar, Start menu and File Explorer.
+- Every change can be undone.
+
+## What is new in YatoTweak
+
+- **Full Arabic interface**, right to left. English is available in Settings.
+- **Gaming Mode**: applies changes that suit gamers and keeps the Microsoft Store, the Xbox app, Gaming Services and everything games need.
+- **Save my settings**: a home page button that saves a copy of your current settings before any change. If something goes wrong, open the app again and click **Restore a backup**. The app asks where to save the copy and under which name.
+- **PC check**: checks your PC and tells you what holds it back in games, with advice for every point: display refresh rate (raised in one click), RAM speed and sticks (is XMP or EXPO off?), system drive space and type, graphics driver age, power settings, Game Mode, a pending restart, the number of startup apps, and heavy maker software such as MSI Center or Armoury Crate that does not match your hardware. It changes nothing unless you press a fix button. Copy the report as text ready for Discord, or save it as an image.
+- **After-update check**: compares the settings you applied last time with your PC now, shows what a Windows update put back, and gets them ready to apply again in one click.
+- **Connection check**: ping, jitter and packet loss to data centres in the UAE, Frankfurt, Paris and London, and to your own router, to tell whether spikes come from your home network or your provider. It shows your connection type and speed, runs a real download and upload test through Cloudflare (it can use about half a gigabyte), measures the ping under load and grades it, warns about power saving on your network card with a fix button, and compares your DNS with Cloudflare and Google with a switch button and a button to go back. DNS does not change your ping inside games, and the app says so.
+- **Safe cleanup**: first shows the size of temporary files, old Windows Update files, crash dumps and the Delivery Optimization cache, then deletes what you pick after you confirm. Only files older than one day, and never the Recycle Bin, Windows.old or the shader cache.
+- **Startup apps**: the programs that start with Windows, each with an on and off switch, the same way Task Manager does it.
+- **A restore point before every apply**: Windows normally keeps only one every 24 hours; YatoTweak makes a new one each time you apply changes.
+- **Update notice**: when it opens, the app asks GitHub for the latest version and shows a button on the home page if a newer one is out. Nothing about your PC is sent.
+- **Extra tweaks**: stop Microsoft Edge running in the background, turn off PowerShell 7 and NVIDIA driver telemetry, hardware-accelerated GPU scheduling, turn off MPO for flicker or stutter on several screens, turn off hibernation, Windows Game Mode, optimizations for windowed games, turn off Memory integrity (with a warning that it lowers protection), the High and Ultimate performance power plans (not on dual-chip Ryzen X3D processors), stop Store apps in the background, turn off Dynamic Lighting, turn off power saving on the cable network card, and a steadier ping on Wi-Fi.
+
+Gaming Mode turns on Game Mode, the windowed games optimizations and the cable network card fix by itself. The rest is optional in Custom Mode. Every change is explained in the [Features](https://github.com/ItzYato/YatoTweak/wiki/Features) page.
+
+## How to use
+
+1. Download `YatoTweak.zip` from the [latest release](https://github.com/ItzYato/YatoTweak/releases/latest) and extract it to any folder.
+2. Double-click `YatoTweak.exe` (or `Run.bat`). The source of `YatoTweak.exe` is in `Launcher\YatoTweak.cs`.
+3. If SmartScreen appears, click **More info**, then **Run anyway**. It appears because the file is not code-signed, which is normal for free tools.
+4. Accept the administrator prompt.
+5. On the home page, click **Save my settings** first, then pick **Gaming Mode**, **Default Mode** or **Custom Mode**.
+
+The app opens without a command window. While changes are applied, every step is listed inside the app, and anything that failed shows in red. The full details are in the log (menu, then **Logs**). The app stays open after applying.
+
+Suggested folder for your saved copies: `%LOCALAPPDATA%\YatoTweak\Backups`
+
+<p align="center"><img src="Assets/Screenshots/apply-ar.png" width="480" alt="The apply window"></p>
+
+## Report a bug
+
+[Open an issue](https://github.com/ItzYato/YatoTweak/issues), or pick **Report a bug** in the app menu. Attach the log if you can (menu, then **Logs**).
+
+## Warning
+
+Gaming Mode and Default Mode create a new system restore point before every apply, but you use the app at your own risk. See [Reverting Changes](https://github.com/ItzYato/YatoTweak/wiki/Reverting-Changes).
+
+## License
+
+MIT License. The original project is by Raphire; the changes are by Yato. See `LICENSE` and `NOTICE`.
+
+---
+
 <div dir="rtl">
 
-# YatoTweak
+## بالعربية
 
 برنامج مجاني يخفّف ويندوز 11 ويجعله أهدأ وأسرع للألعاب والاستخدام اليومي، بضغطات قليلة وبلا تثبيت.
 
 مبني على مشروع [Win11Debloat](https://github.com/Raphire/Win11Debloat) المفتوح المصدر من Raphire، مع إضافات من Yato.
 
-**[تحميل آخر إصدار](https://github.com/ItzYato/YatoTweak/releases/latest)**
+**[تحميل آخر إصدار](https://github.com/ItzYato/YatoTweak/releases/latest)** · **[الشرح](https://github.com/ItzYato/YatoTweak/wiki)**
 
 <p align="center"><img src="Assets/Screenshots/home-ar.png" width="820" alt="الصفحة الرئيسية في YatoTweak"></p>
 
@@ -78,23 +140,3 @@
 رخصة MIT. حقوق المشروع الأصلي لـ Raphire، والتعديلات لـ Yato. التفاصيل في ملفي `LICENSE` و `NOTICE`.
 
 </div>
-
----
-
-## English
-
-YatoTweak is a free tool that makes Windows 11 lighter and quieter for gaming and everyday use. It is based on [Win11Debloat](https://github.com/Raphire/Win11Debloat) by Raphire and adds an Arabic interface, Gaming Mode, one-click settings backup, a PC check, an after-update check, a connection check (ping, speed and ping under load), safe cleanup, a startup apps manager and extra gaming tweaks. Every change can be undone.
-
-<p align="center"><img src="Assets/Screenshots/home-en.png" width="820" alt="YatoTweak home page"></p>
-
-### How to use
-
-1. Download `YatoTweak.zip` from the [latest release](https://github.com/ItzYato/YatoTweak/releases/latest) and extract it.
-2. Double-click `YatoTweak.exe` (or `Run.bat`) and accept the admin prompt. If SmartScreen appears, click **More info**, then **Run anyway**: the exe is not code-signed, and its source is in `Launcher/YatoTweak.cs`.
-3. On the home page, click **Save my settings** first, then pick Gaming Mode, Default Mode or Custom Mode.
-
-The app opens in Arabic or English depending on your Windows language; you can switch in Settings. Found a bug? [Open an issue](https://github.com/ItzYato/YatoTweak/issues) and attach the log (menu, then Logs).
-
-Use at your own risk. A new system restore point is created before every apply.
-
-MIT License. Original project by Raphire, changes by Yato. See `LICENSE` and `NOTICE`.

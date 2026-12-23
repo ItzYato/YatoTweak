@@ -266,7 +266,7 @@
   "TweaksOptionApply": "Apply",
   "TweaksOptionDisable": "Disable",
   "TweaksOptionEnable": "Enable",
-  "TweaksAlreadyAppliedTooltip": "This tweak is already applied and cannot be undone automatically. Visit the Win11Debloat wiki for instructions on how to manually revert this change.",
+  "TweaksAlreadyAppliedTooltip": "This tweak is already applied and cannot be undone automatically. The Reverting Changes page in the YatoTweak wiki (menu, then Documentation) shows how to undo it by hand.",
   "DeployChangeRemoveApps_one": "Remove {0} application",
   "DeployChangeRemoveApps_other": "Remove {0} applications",
   "DeployNoChangesSelectedMessage": "No changes have been selected.",

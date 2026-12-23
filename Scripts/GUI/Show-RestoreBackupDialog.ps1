@@ -409,7 +409,7 @@ function Show-RestoreBackupDialog {
 
         $nonRevertibleWikiLink.Add_Click({
             try {
-                Start-Process 'https://github.com/Raphire/Win11Debloat/wiki/Reverting-Changes' | Out-Null
+                Start-Process "https://github.com/$script:UpdateRepo/wiki/Reverting-Changes" | Out-Null
             }
             catch { }
         })
