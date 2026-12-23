@@ -189,7 +189,7 @@ if (-not $isAdmin) {
 }
 
 # Define script-level variables & paths
-$script:Version = "1.0.0"  # based on Win11Debloat 2026.12.09, see NOTICE
+$script:Version = "1.0.1"  # based on Win11Debloat 2026.12.09, see NOTICE
 # GitHub repository (owner/name) whose latest release the app checks at start; empty turns the check off.
 $script:UpdateRepo = 'ItzYato/YatoTweak'
 $configPath = Join-Path $PSScriptRoot 'Config'
