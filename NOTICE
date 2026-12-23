@@ -1,0 +1,29 @@
+YatoTweak
+Copyright (c) 2026 Yato
+
+YatoTweak is based on Win11Debloat 2026.12.09 by Raphire, used under the MIT License.
+Original project: https://github.com/Raphire/Win11Debloat
+Copyright (c) 2020 Raphire
+
+Changes in YatoTweak: Arabic interface (right to left), Gaming Mode,
+one-click settings backup on the home page, PC check (display refresh
+rate, RAM, drive, graphics driver, power, OEM software) with a text and
+image report saved where the user chooses, after-update check,
+connection check with router ping, download and upload speed and the
+ping under load, safe cleanup, startup apps manager, a new restore point
+before every apply, update check, and extra tweaks (Edge background,
+PowerShell 7 and NVIDIA telemetry, hardware GPU scheduling, MPO,
+hibernation, Game Mode, optimizations for windowed games, Memory
+integrity, High and Ultimate performance power plans, background
+Store apps, Dynamic Lighting, network card power saving, steadier
+Wi-Fi). Several of these follow tweaks found in other open-source tools
+such as WinUtil by Chris Titus Tech (MIT), velo by bjarneo (MIT, the
+ping under load grades) and win-wifi-latency-optimizer by EksiiDev (MIT,
+the Wi-Fi settings); the code in YatoTweak is written for it and not
+copied from those tools.
+
+Bundled fonts (Assets/Fonts), under the SIL Open Font License 1.1:
+Changa, Copyright 2018 The Changa Project Authors (OFL-Changa.txt)
+Chakra Petch, Copyright 2018 The Chakra Petch Project Authors (OFL-ChakraPetch.txt)
+
+The full license text is in the LICENSE file.

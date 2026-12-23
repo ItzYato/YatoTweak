@@ -1,0 +1,93 @@
+{
+  "Version": "1.0",
+  "Settings": [
+    {
+      "Name": "CreateRestorePoint",
+      "Value": true
+    },
+    {
+      "Name": "DisableTelemetry",
+      "Value": true
+    },
+    {
+      "Name": "DisableSuggestions",
+      "Value": true
+    },
+    {
+      "Name": "DisableEdgeAds",
+      "Value": true
+    },
+    {
+      "Name": "DisableLockscreenTips",
+      "Value": true
+    },
+    {
+      "Name": "DisableBing",
+      "Value": true
+    },
+    {
+      "Name": "DisableStoreSearchSuggestions",
+      "Value": true
+    },
+    {
+      "Name": "DisableCopilot",
+      "Value": true
+    },
+    {
+      "Name": "DisableRecall",
+      "Value": true
+    },
+    {
+      "Name": "DisableAISvcAutoStart",
+      "Value": true
+    },
+    {
+      "Name": "DisableWidgets",
+      "Value": true
+    },
+    {
+      "Name": "HideChat",
+      "Value": true
+    },
+    {
+      "Name": "DisableDVR",
+      "Value": true
+    },
+    {
+      "Name": "DisableDeliveryOptimization",
+      "Value": true
+    },
+    {
+      "Name": "DisableEdgeBackground",
+      "Value": true
+    },
+    {
+      "Name": "DisablePowerShellTelemetry",
+      "Value": true
+    },
+    {
+      "Name": "DisableNvidiaTelemetry",
+      "Value": true
+    },
+    {
+      "Name": "EnableHAGS",
+      "Value": true
+    },
+    {
+      "Name": "DisableMouseAcceleration",
+      "Value": true
+    },
+    {
+      "Name": "EnableGameMode",
+      "Value": true
+    },
+    {
+      "Name": "EnableWindowedGameOptimizations",
+      "Value": true
+    },
+    {
+      "Name": "DisableNicPowerSaving",
+      "Value": true
+    }
+  ]
+}

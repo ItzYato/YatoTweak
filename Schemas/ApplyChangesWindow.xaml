@@ -1,0 +1,204 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="%LANG:DeployApplyChanges%"
+        Width="550"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="False"
+        ShowInTaskbar="False">
+
+    <Border Style="{DynamicResource ModalCardBorderStyle}">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Close/Cancel button (top right) -->
+            <Button x:Name="ApplyCancelBtn" Grid.Row="0"
+                    HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Width="36" Height="32"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    ToolTip="%LANG:ApplyCancelTooltip%"
+                    AutomationProperties.Name="%LANG:ApplyCancelTooltip%">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="0,8,0,0">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Button.Template>
+                <Button.Style>
+                    <Style TargetType="Button">
+                        <Setter Property="Background" Value="Transparent"/>
+                        <Setter Property="Foreground" Value="{DynamicResource AppFgColor}"/>
+                        <Style.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="{DynamicResource TitleBarCloseHoverColor}"/>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </Button.Style>
+                <TextBlock Text="&#xE8BB;" FontFamily="{DynamicResource AppIconFontFamily}" FontSize="10"/>
+            </Button>
+
+            <StackPanel Grid.Row="0" Grid.RowSpan="2">
+            <!-- In-progress content -->
+            <StackPanel x:Name="ApplyInProgressPanel">
+                <StackPanel Margin="24,22,24,14">
+                    <!-- Header: spinning icon tile, title with step counter, percent at the far end -->
+                    <DockPanel Margin="0,0,16,14">
+                        <Border DockPanel.Dock="Left" Width="48" Height="48" CornerRadius="12" Margin="0,0,14,0"
+                                Background="#263B9BFF" BorderBrush="#593B9BFF" BorderThickness="1">
+                            <TextBlock Text="&#xE895;" FontFamily="{DynamicResource AppIconFontFamily}" FontSize="22"
+                                       Foreground="#3B9BFF" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                       RenderTransformOrigin="0.5,0.5">
+                                <TextBlock.RenderTransform>
+                                    <RotateTransform x:Name="SpinnerRotation" Angle="0"/>
+                                </TextBlock.RenderTransform>
+                                <TextBlock.Triggers>
+                                    <EventTrigger RoutedEvent="Loaded">
+                                        <BeginStoryboard>
+                                            <Storyboard>
+                                                <DoubleAnimation Storyboard.TargetName="SpinnerRotation" Storyboard.TargetProperty="Angle"
+                                                                 From="0" To="360" Duration="0:0:1.5" RepeatBehavior="Forever"/>
+                                            </Storyboard>
+                                        </BeginStoryboard>
+                                    </EventTrigger>
+                                </TextBlock.Triggers>
+                            </TextBlock>
+                        </Border>
+                        <TextBlock x:Name="ApplyPercent" DockPanel.Dock="Right" Text="0%" FlowDirection="LeftToRight"
+                                   VerticalAlignment="Center" Margin="12,0,0,0"
+                                   FontFamily="{DynamicResource AppNameFontFamily}" FontWeight="Bold" FontSize="24"
+                                   Foreground="{DynamicResource AppAccentColor}">
+                            <TextBlock.Effect>
+                                <DropShadowEffect Color="#3B9BFF" BlurRadius="14" ShadowDepth="0" Opacity="0.7"/>
+                            </TextBlock.Effect>
+                        </TextBlock>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock Text="%LANG:ApplyInProgressTitle%" FontSize="18" FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AppFgColor}"/>
+                            <TextBlock x:Name="ApplyStepCounter" Text="%LANG:ApplyPreparing%" FontSize="13"
+                                       Foreground="{DynamicResource AppIdColor}" Margin="0,1,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Every step as a card with its result. Kept in the app's own window because the console
+                         cannot show Arabic; Show-ApplyModal moves it under the result at the end. -->
+                    <ScrollViewer x:Name="ApplyStepScroll" MaxHeight="380" Visibility="Collapsed"
+                                  VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="ApplyStepList"/>
+                    </ScrollViewer>
+                    <TextBlock x:Name="ApplyStepsLeft" Visibility="Collapsed" FontSize="12.5"
+                               Foreground="{DynamicResource AppIdColor}" Margin="4,2,0,0"/>
+                </StackPanel>
+
+                <Border Style="{DynamicResource ModalFooterBorderStyle}">
+                    <StackPanel Margin="4,4,4,2">
+                        <ProgressBar x:Name="ApplyProgressBar" Style="{DynamicResource ApplyProgressBarStyle}"
+                                     Background="{DynamicResource AppBorderColor}" Foreground="{DynamicResource HomeTitleNameBrush}"
+                                     Minimum="0" Maximum="100" Value="0"/>
+                        <TextBlock Text="%LANG:ApplyCancelHint%" FontSize="12" Foreground="{DynamicResource AppIdColor}"
+                                   HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Margin="0,8,0,0"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Completion content -->
+            <StackPanel x:Name="ApplyCompletionPanel" Visibility="Collapsed">
+                <StackPanel x:Name="ApplyCompletionContent" Margin="24,22,24,14">
+                    <!-- Header: result icon in a tile tinted with the icon's color (set by Show-ApplyModal) -->
+                    <DockPanel Margin="0,0,16,14">
+                        <Border x:Name="ApplyCompletionTile" DockPanel.Dock="Left" Width="48" Height="48" CornerRadius="12"
+                                BorderThickness="1" Margin="0,0,14,0" VerticalAlignment="Top">
+                            <TextBlock x:Name="ApplyCompletionIcon"
+                                    Text="&#xE73E;"
+                                    FontFamily="{DynamicResource AppIconFontFamily}"
+                                    FontSize="22"
+                                    Foreground="{DynamicResource ButtonBgColor}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="ApplyCompletionTitle" Text="%LANG:ApplyCompletionTitleSuccess%"
+                                       FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource AppFgColor}"/>
+                            <TextBlock x:Name="ApplyCompletionMessage" Text="%LANG:ApplyCompletionMessageDefault%"
+                                       FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource AppIdColor}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Steps that succeeded, steps that failed, and the time it took -->
+                    <UniformGrid x:Name="ApplySummary" Rows="1" Margin="-3,0,-3,14" Visibility="Collapsed">
+                        <Border CornerRadius="8" Background="{DynamicResource ComboBoxBgColor}" BorderBrush="#4D22C55E" BorderThickness="1" Padding="10,6,10,8" Margin="3,0">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="ApplySummaryGood" Text="0" HorizontalAlignment="Center" FontFamily="{DynamicResource AppNameFontFamily}" FontWeight="Bold" FontSize="20" Foreground="#22C55E"/>
+                                <TextBlock Text="%LANG:ApplySummaryGood%" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AppIdColor}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border CornerRadius="8" Background="{DynamicResource ComboBoxBgColor}" BorderBrush="#4DEF4444" BorderThickness="1" Padding="10,6,10,8" Margin="3,0">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="ApplySummaryBad" Text="0" HorizontalAlignment="Center" FontFamily="{DynamicResource AppNameFontFamily}" FontWeight="Bold" FontSize="20" Foreground="#EF4444"/>
+                                <TextBlock Text="%LANG:ApplySummaryBad%" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AppIdColor}"/>
+                            </StackPanel>
+                        </Border>
+                        <Border CornerRadius="8" Background="{DynamicResource ComboBoxBgColor}" BorderBrush="#4D3B9BFF" BorderThickness="1" Padding="10,6,10,8" Margin="3,0">
+                            <StackPanel HorizontalAlignment="Center">
+                                <TextBlock x:Name="ApplySummaryTime" Text="0:00" HorizontalAlignment="Center" FontFamily="{DynamicResource AppNameFontFamily}" FontWeight="Bold" FontSize="20" Foreground="{DynamicResource AppAccentColor}"/>
+                                <TextBlock Text="%LANG:ApplySummaryTime%" HorizontalAlignment="Center" FontSize="12" Foreground="{DynamicResource AppIdColor}"/>
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+                </StackPanel>
+
+                <!-- Reboot required section -->
+                <Border x:Name="ApplyRebootPanel"
+                        Visibility="Collapsed"
+                        BorderBrush="{DynamicResource AppBorderColor}"
+                        HorizontalAlignment="Center"
+                        BorderThickness="0,1,0,1"
+                        Padding="24,12,24,14">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="&#xE7BA;"
+                                       FontFamily="{DynamicResource AppIconFontFamily}"
+                                       FontSize="14"
+                                       Foreground="#e8912d"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0"/>
+                            <TextBlock Text="%LANG:ApplyRebootRequiredHeader%"
+                                       FontSize="13"
+                                       FontWeight="SemiBold"
+                                       Foreground="{DynamicResource AppFgColor}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel x:Name="ApplyRebootList" Margin="22,0,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Button Panel -->
+                <Border Style="{DynamicResource ModalFooterBorderStyle}">
+                    <UniformGrid x:Name="ButtonPanel" Rows="1">
+                        <!-- Shown when a step failed: opens the full log in Notepad, which shows Arabic correctly -->
+                        <Button x:Name="ApplyLogBtn" Visibility="Collapsed"
+                                Style="{DynamicResource ModalSecondaryStretchedButtonStyle}"
+                                AutomationProperties.Name="%LANG:ApplyShowLog%">
+                            <TextBlock Text="%LANG:ApplyShowLog%" VerticalAlignment="Center" FontSize="14" Margin="0,0,0,1"/>
+                        </Button>
+                        <Button x:Name="ApplyCloseBtn"
+                                Style="{DynamicResource ModalPrimaryStretchedButtonStyle}"
+                                AutomationProperties.Name="%LANG:TitleBarClose%">
+                            <TextBlock Text="%LANG:TitleBarClose%" VerticalAlignment="Center" FontSize="14" Margin="0,0,0,1"/>
+                        </Button>
+                    </UniformGrid>
+                </Border>
+            </StackPanel>
+        </StackPanel>
+        </Grid>
+    </Border>
+</Window>

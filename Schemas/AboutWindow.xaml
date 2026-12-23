@@ -1,0 +1,120 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="%LANG:AboutTitle%"
+        Width="500"
+        SizeToContent="Height"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="False"
+        ShowInTaskbar="False">
+
+    <Border Style="{DynamicResource ModalCardBorderStyle}">
+        
+        <Grid Margin="0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Title Bar -->
+            <Grid Grid.Row="0" x:Name="TitleBar" Style="{DynamicResource ModalTitleBarStyle}">
+                <TextBlock Text="%LANG:AboutTitle%"
+                           Style="{DynamicResource ModalTitleTextStyle}"/>
+            </Grid>
+
+            <!-- Message Content -->
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Message Text -->
+                <StackPanel Grid.Row="0" Margin="20,4,20,16">
+                <StackPanel Orientation="Horizontal" Margin="0,6,0,16">
+                    <Image Source="{DynamicResource AppLogoImage}" Width="52" Height="52">
+                        <Image.Effect>
+                            <DropShadowEffect Color="#3B9BFF" BlurRadius="18" ShadowDepth="0" Opacity="0.55"/>
+                        </Image.Effect>
+                    </Image>
+                    <TextBlock Text="YatoTweak" FontFamily="{DynamicResource AppNameFontFamily}" FontWeight="Bold" FontSize="28" Foreground="{DynamicResource HomeTitleNameBrush}" VerticalAlignment="Center" Margin="14,0,0,2"/>
+                </StackPanel>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Version -->
+                        <TextBlock Grid.Row="0" Grid.Column="0"
+                            Text="%LANG:AboutVersionLabel%"
+                            Style="{DynamicResource ModalInfoLabelTextStyle}"/>
+                    <TextBlock x:Name="VersionText"
+                            Grid.Row="0" Grid.Column="1"
+                            Text="0.0.0"
+                            Style="{DynamicResource ModalInfoValueTextStyle}"/>
+                    
+                    <!-- Author -->
+                        <TextBlock Grid.Row="1" Grid.Column="0"
+                            Text="%LANG:AboutAuthorLabel%"
+                            Style="{DynamicResource ModalInfoLabelTextStyle}"/>
+                    <TextBlock Grid.Row="1" Grid.Column="1"
+                            Text="Yato"
+                            Style="{DynamicResource ModalInfoValueTextStyle}"/>
+
+                    <!-- Discord account -->
+                        <TextBlock Grid.Row="2" Grid.Column="0"
+                            Text="%LANG:AboutDiscordLabel%"
+                            Style="{DynamicResource ModalInfoLabelTextStyle}"/>
+                    <TextBlock Grid.Row="2" Grid.Column="1"
+                            Text="itzyato"
+                            Style="{DynamicResource ModalInfoValueTextStyle}"/>
+                    
+                </Grid>
+                </StackPanel>
+
+                <!-- Separator -->
+                <Border Grid.Row="1" 
+                        Height="1" 
+                        Background="{DynamicResource AppBorderColor}"
+                        Margin="20,0"/>
+
+                <!-- Content -->
+                <StackPanel Grid.Row="2" Margin="20,16,20,16">
+                    <!-- What the program does -->
+                    <TextBlock Text="%LANG:AboutDescription%"
+                            FontSize="14"
+                            Foreground="{DynamicResource AppFgColor}"
+                            TextWrapping="Wrap"
+                            LineHeight="22"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Button Panel -->
+            <Border Grid.Row="2" Style="{DynamicResource ModalFooterBorderStyle}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="CloseButton"
+                            Grid.Column="1"
+                            Content="%LANG:TitleBarClose%"
+                            AutomationProperties.Name="%LANG:TitleBarClose%"
+                            Style="{DynamicResource ModalSecondaryStretchedButtonStyle}"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,2 @@
+# Keep every file byte for byte (Run.bat and some scripts need CRLF).
+* -text
