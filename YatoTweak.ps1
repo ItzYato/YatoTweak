@@ -242,12 +242,25 @@ $script:ApplySubStepCallback = $null
 $script:AppRemovalFailures = 0
 $script:AppRemovalVerificationUnavailable = $false
 
+# Deployment-targeted parameters run in CLI mode. Decided this early because the launcher hides the console:
+# outside CLI mode nobody can see a key prompt, so a startup error shows a message box instead of waiting forever.
+$launchInCLI = $CLI -or $PSBoundParameters.ContainsKey("User") -or $PSBoundParameters.ContainsKey("Sysprep") -or $PSBoundParameters.ContainsKey("AppRemovalTarget")
+
+function Exit-StartupError([string]$Message, [string]$ArabicMessage) {
+    Write-Error $Message
+    if ($launchInCLI) {
+        Write-Output "Press any key to exit..."
+        $null = [System.Console]::ReadKey()
+    }
+    else {
+        try { Add-Type -AssemblyName PresentationFramework; [void][System.Windows.MessageBox]::Show("$Message`n`n$ArabicMessage", 'YatoTweak') } catch { }
+    }
+    Exit 1
+}
+
 # Check if current PowerShell environment is limited by security policies
 if ($ExecutionContext.SessionState.LanguageMode -ne "FullLanguage") {
-    Write-Error "YatoTweak is unable to run on your system, PowerShell execution is restricted by security policies"
-    Write-Output "Press any key to exit..."
-    $null = [System.Console]::ReadKey()
-    Exit 1
+    Exit-StartupError "YatoTweak is unable to run on your system, PowerShell execution is restricted by security policies" "تعذّر تشغيل YatoTweak لأن سياسات الأمان في جهازك تقيّد PowerShell."
 }
 
 Clear-Host
@@ -328,10 +341,7 @@ catch { }
 
 # Check if script has all required files
 if (-not ((Test-Path $script:DefaultSettingsFilePath) -and (Test-Path $script:AppsListFilePath) -and (Test-Path $script:RegfilesPath) -and (Test-Path $script:AssetsPath) -and (Test-Path $script:AppSelectionSchema) -and (Test-Path $script:ApplyChangesWindowSchema) -and (Test-Path $script:SharedStylesSchema) -and (Test-Path $script:BubbleHintSchema) -and (Test-Path $script:RestoreBackupWindowSchema) -and (Test-Path $script:FeaturesFilePath) -and (Test-Path $script:DefaultLanguagePath))) {
-    Write-Error "YatoTweak is unable to find required files, please ensure all script files are present"
-    Write-Output "Press any key to exit..."
-    $null = [System.Console]::ReadKey()
-    Exit 1
+    Exit-StartupError "YatoTweak is unable to find required files, please ensure all script files are present" "تعذّر تشغيل YatoTweak لأن بعض ملفاته مفقودة. نزّله من جديد وفك ضغطه كاملاً في مجلد واحد."
 }
 
 # Load feature info from file
@@ -347,10 +357,7 @@ try {
     }
 }
 catch {
-    Write-Error "Failed to load feature info from Features.json file"
-    Write-Output "Press any key to exit..."
-    $null = [System.Console]::ReadKey()
-    Exit 1
+    Exit-StartupError "Failed to load feature info from Features.json file" "تعذّر تشغيل YatoTweak لأن ملف Features.json تالف. نزّله من جديد."
 }
 
 # Check if WinGet is installed & if it is, check if the version is at least v1.4
@@ -367,12 +374,15 @@ catch {
     $script:WingetInstalled = $false
 }
 
-# Show WinGet warning that requires user confirmation, Suppress confirmation if Silent parameter was passed
+# Show WinGet warning, Suppress it if Silent parameter was passed. Only CLI mode waits for a key: the GUI hides the
+# console, so a wait there kept the app from ever opening on PCs without WinGet (found in a clean Windows Sandbox).
 if (-not $script:WingetInstalled -and -not $Silent) {
     Write-Warning "WinGet is not installed or outdated, this may prevent YatoTweak from removing certain apps"
-    Write-Output ""
-    Write-Output "Press any key to continue anyway..."
-    $null = [System.Console]::ReadKey()
+    if ($launchInCLI) {
+        Write-Output ""
+        Write-Output "Press any key to continue anyway..."
+        $null = [System.Console]::ReadKey()
+    }
 }
 
 
@@ -564,8 +574,6 @@ if ((Test-Path $script:SavedSettingsFilePath) -and ([String]::IsNullOrWhiteSpace
     Remove-Item -Path $script:SavedSettingsFilePath -Force
 }
 
-# Default to CLI mode for deployment-targeted parameters.
-$launchInCLI = $CLI -or $script:Params.ContainsKey("User") -or $script:Params.ContainsKey("Sysprep") -or $script:Params.ContainsKey("AppRemovalTarget")
 
 # Change script execution based on provided parameters or user input
 if ((-not $script:Params.Count) -or $RunDefaults -or $RunDefaultsLite -or $RunSavedSettings -or $Config -or ($controlParamsCount -eq $script:Params.Count)) {
