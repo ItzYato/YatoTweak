@@ -57,7 +57,7 @@ The app opens without a command window. While changes are applied, every step is
 
 Suggested folder for your saved copies: `%LOCALAPPDATA%\YatoTweak\Backups`
 
-<p align="center"><img src="Assets/Screenshots/apply-ar.png" width="480" alt="The apply window"></p>
+<p align="center"><img src="Assets/Screenshots/apply-en.png" width="480" alt="The apply window"></p>
 
 ## Report a bug
 
