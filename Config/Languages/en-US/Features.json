@@ -57,7 +57,7 @@
     },
     "DisableLockscreenTips": {
       "Label": "Disable tips & tricks on the lock screen",
-      "ToolTip": "This will turn off the lockscreen spotlight option and disable the tips, tricks and fun facts that appear on the lock screen.",
+      "ToolTip": "This will turn off the lock screen Spotlight option and disable the tips, tricks and fun facts that appear on the lock screen.",
       "ApplyText": "Disabling tips & tricks on the lock screen",
       "UndoLabel": "Enable tips & tricks on the lock screen",
       "ApplyUndoText": "Enabling tips & tricks on the lock screen"
@@ -330,10 +330,10 @@
       "ApplyText": "Disabling widgets on the taskbar & lock screen"
     },
     "HideChat": {
-      "Label": "Hide Chat (meet now) icon on the taskbar",
-      "ToolTip": "This will disable the Chat (meet now) icon on the taskbar.",
+      "Label": "Hide Chat (Meet Now) icon on the taskbar",
+      "ToolTip": "This will disable the Chat (Meet Now) icon on the taskbar.",
       "ApplyText": "Hiding the chat icon from the taskbar",
-      "UndoLabel": "Show Chat (meet now) icon on the taskbar",
+      "UndoLabel": "Show Chat (Meet Now) icon on the taskbar",
       "ApplyUndoText": "Showing the chat icon from the taskbar"
     },
     "DisableStorageSense": {
@@ -744,17 +744,17 @@
     },
     "DisableDynamicLighting": {
       "Label": "Turn off Dynamic Lighting",
-      "ToolTip": "Dynamic Lighting is the built-in Windows control for RGB keyboards, mice and lights. If you also use the maker's software or OpenRGB, both try to control the same lights, which can make colours flicker or reset. Turn it off if you use another RGB program.",
+      "ToolTip": "Dynamic Lighting is the built-in Windows control for RGB keyboards, mice and lights. If you also use the maker's software or OpenRGB, both try to control the same lights, which can make colors flicker or reset. Turn it off if you use another RGB program.",
       "ApplyText": "Turning off Dynamic Lighting",
       "UndoLabel": "Turn on Dynamic Lighting",
       "ApplyUndoText": "Turning on Dynamic Lighting"
     },
     "DisableNicPowerSaving": {
-      "Label": "Turn off power saving on the cable network card",
-      "ToolTip": "Energy-Efficient Ethernet, Green Ethernet and similar power saving on cable network cards can cause short dropouts and ping spikes, especially on Realtek cards. This turns off the ones your card's driver offers. The card restarts once, so the connection drops for a few seconds. Undo returns them to the card's defaults.",
-      "ApplyText": "Turning off power saving on the cable network card",
-      "UndoLabel": "Use the default power saving on the cable network card",
-      "ApplyUndoText": "Returning the cable network card to its default power saving"
+      "Label": "Turn off power saving on the wired network card",
+      "ToolTip": "Energy-Efficient Ethernet, Green Ethernet and similar power saving on wired network cards can cause short dropouts and ping spikes, especially on Realtek cards. This turns off the ones your card's driver offers. The card restarts once, so the connection drops for a few seconds. Undo returns them to the card's defaults.",
+      "ApplyText": "Turning off power saving on the wired network card",
+      "UndoLabel": "Use the default power saving on the wired network card",
+      "ApplyUndoText": "Returning the wired network card to its default power saving"
     },
     "WifiLowLatency": {
       "Label": "Steadier ping on Wi-Fi",

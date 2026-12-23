@@ -18,17 +18,32 @@ A free app that makes Windows 11 lighter, quieter and faster for gaming and ever
 
 - **Full Arabic interface**, right to left. English is available in Settings.
 - **Gaming Mode**: applies changes that suit gamers and keeps the Microsoft Store, the Xbox app, Gaming Services and everything games need.
-- **Save my settings**: a home page button that saves a copy of your current settings before any change. If something goes wrong, open the app again and click **Restore a backup**. The app asks where to save the copy and under which name.
-- **PC check**: checks your PC and tells you what holds it back in games, with advice for every point: display refresh rate (raised in one click), RAM speed and sticks (is XMP or EXPO off?), system drive space and type, graphics driver age, power settings, Game Mode, a pending restart, the number of startup apps, and heavy maker software such as MSI Center or Armoury Crate that does not match your hardware. It changes nothing unless you press a fix button. Copy the report as text ready for Discord, or save it as an image.
+- **Save my settings**: a home page button that saves a copy of your current settings before any change. If something goes wrong, open the app again and click **Restore a backup**. The app asks where to save the copy and under which name. If you saved it outside the suggested folder, pick its file in the restore window.
+- **PC check**: checks your PC and tells you what holds it back in games, with advice for every point: display refresh rate (raised in one click), RAM speed and sticks (is XMP or EXPO off?), system drive space and type, graphics driver age, power settings, Game Mode, a pending restart, the number of startup apps, and heavy manufacturer software such as MSI Center or Armoury Crate that does not match your hardware. It changes nothing unless you press a fix button. Copy the report as text ready for Discord, or save it as an image (PNG or JPG) where and under which name you choose.
 - **After-update check**: compares the settings you applied last time with your PC now, shows what a Windows update put back, and gets them ready to apply again in one click.
-- **Connection check**: ping, jitter and packet loss to data centres in the UAE, Frankfurt, Paris and London, and to your own router, to tell whether spikes come from your home network or your provider. It shows your connection type and speed, runs a real download and upload test through Cloudflare (it can use about half a gigabyte), measures the ping under load and grades it, warns about power saving on your network card with a fix button, and compares your DNS with Cloudflare and Google with a switch button and a button to go back. DNS does not change your ping inside games, and the app says so.
+- **Connection check**: ping, jitter and packet loss to data centers in the UAE, Frankfurt, Paris and London, and to your own router, to tell whether spikes come from your home network or your provider. It shows your connection type and speed, runs a real download and upload test through Cloudflare (it can use about half a gigabyte), measures the ping under load and grades it, warns about power saving on your network card with a fix button, and compares your DNS with Cloudflare and Google with a switch button and a button to go back. DNS does not change your ping inside games, and the app says so.
 - **Safe cleanup**: first shows the size of temporary files, old Windows Update files, crash dumps and the Delivery Optimization cache, then deletes what you pick after you confirm. Only files older than one day, and never the Recycle Bin, Windows.old or the shader cache.
 - **Startup apps**: the programs that start with Windows, each with an on and off switch, the same way Task Manager does it.
 - **A restore point before every apply**: Windows normally keeps only one every 24 hours; YatoTweak makes a new one each time you apply changes.
 - **Update notice**: when it opens, the app asks GitHub for the latest version and shows a button on the home page if a newer one is out. Nothing about your PC is sent.
-- **Extra tweaks**: stop Microsoft Edge running in the background, turn off PowerShell 7 and NVIDIA driver telemetry, hardware-accelerated GPU scheduling, turn off MPO for flicker or stutter on several screens, turn off hibernation, Windows Game Mode, optimizations for windowed games, turn off Memory integrity (with a warning that it lowers protection), the High and Ultimate performance power plans (not on dual-chip Ryzen X3D processors), stop Store apps in the background, turn off Dynamic Lighting, turn off power saving on the cable network card, and a steadier ping on Wi-Fi.
+- **Extra tweaks**:
+  - Stop Microsoft Edge from running in the background.
+  - Turn off PowerShell 7 telemetry.
+  - Turn off NVIDIA driver telemetry.
+  - Turn on hardware-accelerated GPU scheduling (HAGS).
+  - Turn off MPO, for flicker or stutter with more than one screen.
+  - Turn off hibernation and free the space used by hiberfil.sys.
+  - Turn on Windows Game Mode.
+  - Turn on optimizations for windowed games (lower latency, and Auto HDR and variable refresh rate can work in DirectX 10 and 11 games).
+  - Turn off Memory integrity in Core isolation, an option Microsoft mentions for better gaming performance, with a warning that it lowers protection.
+  - The High performance power plan. It is not applied on dual-chip Ryzen X3D processors, which run better on Balanced.
+  - The hidden Ultimate Performance power plan, with the same exception. An existing copy is reused, and undo deletes only the copy the app made.
+  - Stop Store apps from running in the background.
+  - Turn off Windows Dynamic Lighting so it does not fight your RGB software.
+  - Turn off power saving on the wired network card (Energy-Efficient Ethernet and similar), a known cause of short dropouts on some cards.
+  - Steadier ping on Wi-Fi: less background scanning, prefer the 5 GHz band, and turn off Wi-Fi power saving.
 
-Gaming Mode turns on Game Mode, the windowed games optimizations and the cable network card fix by itself. The rest is optional in Custom Mode. Every change is explained in the [Features](https://github.com/ItzYato/YatoTweak/wiki/Features) page.
+Gaming Mode turns on Game Mode, the windowed games optimizations and the wired network card fix by itself. The rest is optional in Custom Mode. Every change is explained in the [Features](https://github.com/ItzYato/YatoTweak/wiki/Features) page.
 
 ## How to use
 
@@ -74,7 +89,7 @@ MIT License. The original project is by Raphire; the changes are by Yato. See `L
 - يوقف التتبع وجمع البيانات والإعلانات والاقتراحات في ويندوز.
 - يوقف Copilot و Recall وميزات الذكاء الاصطناعي إذا أردت.
 - يرتّب شريط المهام وقائمة ابدأ ومستكشف الملفات.
-- كل تعديل له زر تراجع.
+- يمكن التراجع عن كل تعديل.
 
 ## الجديد في YatoTweak
 
@@ -96,7 +111,7 @@ MIT License. The original project is by Raphire; the changes are by Yato. See `L
   - إيقاف MPO، لمن عنده وميض أو تقطيع مع أكثر من شاشة.
   - إيقاف الإسبات وتوفير مساحة ملف hiberfil.sys.
   - تشغيل وضع اللعبة في ويندوز.
-  - تشغيل تحسينات الألعاب في وضع النافذة (تأخير أقل، ويشغّل Auto HDR ومعدل التحديث المتغير في ألعاب DirectX 10 و 11).
+  - تشغيل تحسينات الألعاب في وضع النافذة (تأخير أقل، ويتيح Auto HDR ومعدل التحديث المتغير في ألعاب DirectX 10 و 11).
   - إيقاف «تكامل الذاكرة» في عزل النواة، وهو خيار تذكره مايكروسوفت لتحسين أداء الألعاب، مع تنبيه بأنه يقلل الحماية.
   - خطة الطاقة «أداء عالٍ»، ولا تُطبَّق على معالجات Ryzen X3D ذات الشريحتين لأن الخطة المتوازنة أفضل لها.
   - خطة الطاقة «الأداء الفائق» المخفية في ويندوز، بنفس الاستثناء. تُستخدم الخطة الموجودة إن وُجدت، والتراجع يحذف النسخة التي أنشأها البرنامج فقط.
@@ -105,7 +120,7 @@ MIT License. The original project is by Raphire; the changes are by Yato. See `L
   - إيقاف توفير الطاقة في كرت الشبكة السلكي (Energy-Efficient Ethernet وما يشبهه)، وهو سبب معروف للانقطاعات القصيرة في بعض الكروت.
   - بنق أثبت على الواي فاي: بحث أقل في الخلفية، وتفضيل شبكة 5 غيغاهرتز، وإيقاف توفير طاقة الواي فاي.
 
-وضع الألعاب يشغّل منها تلقائياً: وضع اللعبة وتحسينات الألعاب في وضع النافذة وإيقاف توفير الطاقة في كرت الشبكة السلكي. الباقي اختياري من «الوضع المخصص».
+وضع الألعاب يشغّل منها تلقائياً: وضع اللعبة وتحسينات الألعاب في وضع النافذة وإيقاف توفير الطاقة في كرت الشبكة السلكي. الباقي اختياري من «الوضع المخصص». وكل تعديل مشروح في صفحة [التغييرات](https://github.com/ItzYato/YatoTweak/wiki/Features).
 
 ## طريقة التشغيل
 
@@ -129,7 +144,7 @@ MIT License. The original project is by Raphire; the changes are by Yato. See `L
 
 ## تنبيه
 
-وضع الألعاب والوضع الموصى به يُنشئان نقطة استعادة جديدة للنظام قبل كل تطبيق، لكن استخدام البرنامج على مسؤوليتك.
+وضع الألعاب والوضع الموصى به يُنشئان نقطة استعادة جديدة للنظام قبل كل تطبيق، لكن استخدام البرنامج على مسؤوليتك. راجع صفحة [التراجع عن التغييرات](https://github.com/ItzYato/YatoTweak/wiki/Reverting-Changes).
 
 ## الترخيص
 

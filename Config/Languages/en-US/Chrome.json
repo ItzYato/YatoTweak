@@ -471,7 +471,7 @@
   "NetSummary": "Your nearest server: {0}. Things that need your attention: {1}.",
   "NetSummaryAllGood": "Your nearest server: {0}, and your connection is steady.",
   "NetSummaryFailed": "Could not reach the servers. Check that the internet works, then scan again.",
-  "NetHonest": "Ping is measured with TCP connections to data centres in each region, so it is close to the in-game ping. Speed is measured against the nearest Cloudflare server and uses data, up to about half a gigabyte on fast lines.",
+  "NetHonest": "Ping is measured with TCP connections to data centers in each region, so it is close to the in-game ping. Speed is measured against the nearest Cloudflare server and uses data, up to about half a gigabyte on fast lines.",
   "NetConnection": "Connection type",
   "NetWired": "Cable (Ethernet), {0}.",
   "NetWifi": "Wi-Fi, {0}.",
